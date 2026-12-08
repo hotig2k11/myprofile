@@ -1,271 +1,252 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b10">
 <title>MY BASKETBALL WORLD | Gia Phú</title>
 <style>
+:root{--bg:#080a0f;--panel:#141923;--line:#293243;--orange:#ff8b2b;--gold:#ffd166;--muted:#b7c0cf;--white:#f7f8fb}
 *{box-sizing:border-box}
-:root{--orange:#ff8a24;--yellow:#ffd166;--bg:#090b10;--panel:#171b25}
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;overflow:hidden}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;overflow:hidden}
+button{font:inherit}
+.topbar{position:fixed;z-index:20;top:0;left:0;right:0;height:58px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;background:#080a0fdd;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
+.brand{font-size:12px;font-weight:900;letter-spacing:2px}.brand span{color:var(--orange)}
+.topright{display:flex;align-items:center;gap:14px;color:#aeb7c7;font-size:12px}
+.progress{position:fixed;z-index:30;top:57px;left:0;width:100%;height:3px;background:#ffffff12}
+.progress span{display:block;height:100%;width:10%;background:linear-gradient(90deg,var(--orange),var(--gold));transition:width .45s}
 .deck{height:100vh}
-.slide{display:none;height:100vh;padding:6vh 8vw 95px;overflow-y:auto;position:relative}
-.slide.active{display:flex;flex-direction:column;justify-content:center;animation:enter .4s ease}
-@keyframes enter{from{opacity:0;transform:translateX(25px)}to{opacity:1;transform:translateX(0)}}
-.slide:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:#ff8a2420;filter:blur(85px);right:4%;top:8%;pointer-events:none}
-.tag{color:var(--orange);font-weight:bold;letter-spacing:4px;font-size:12px}
-h1{font-size:clamp(55px,10vw,115px);line-height:.9;margin:20px 0}
-h2{font-size:clamp(34px,5vw,64px);margin:12px 0 20px}
-h3{color:var(--yellow);margin:8px 0}
-p{color:#c7cad2;line-height:1.7}
-.orange{color:var(--orange)}
-.yellow{color:var(--yellow)}
-.hero{background:linear-gradient(90deg,#090b10ed,#090b1080),url('https://images.unsplash.com/photo-1546519638-68e109498ffc?w=1800') center/cover}
-.hero-content{max-width:850px}
-.pill{display:inline-block;border:1px solid #ff8a2480;color:#ffd7a6;padding:9px 15px;border-radius:30px;margin:5px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}
-.card{background:var(--panel);border:1px solid #343b4a;border-radius:15px;padding:19px}
-.emoji{font-size:35px}
-.big{font-size:42px;font-weight:900;color:var(--orange)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.player-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}
-.player{background:var(--panel);border:1px solid #343b4a;border-radius:14px;overflow:hidden}
-.player img{width:100%;height:170px;object-fit:cover;display:block}
-.player div{padding:13px}
-.player small{color:#aeb5c3}
-.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:20px}
-.team{background:var(--panel);border:1px solid #343b4a;border-radius:12px;text-align:center;padding:17px}
-.team .logo{font-size:38px}
-.quote{font-size:clamp(25px,4vw,42px);font-weight:bold;line-height:1.4;color:#ffe0b4}
+.slide{display:none;height:100vh;min-height:560px;padding:95px 8vw 105px;overflow-y:auto;position:relative;isolation:isolate}
+.slide.active{display:flex;flex-direction:column;justify-content:center;animation:slideIn .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes slideIn{from{opacity:0;transform:translateY(22px) scale(.99)}to{opacity:1;transform:none}}
+.slide:before{content:"";position:absolute;z-index:-2;width:360px;height:360px;border-radius:50%;background:#ff8b2b20;filter:blur(90px);right:-70px;top:12%}
+.slide:after{content:"";position:absolute;z-index:-2;width:260px;height:260px;border-radius:50%;background:#2b65ff12;filter:blur(90px);left:-100px;bottom:2%}
+.hero{background:linear-gradient(90deg,#080a0ff2 0%,#080a0fce 52%,#080a0f80 100%),url('https://images.unsplash.com/photo-1546519638-68e109498ffc?w=2000&q=85') center/cover}
+.hero:before{width:520px;height:520px;right:2%;top:20%;background:#ff8b2b30}
+.hero-inner{max-width:920px}
+.tag{color:var(--orange);font-weight:900;letter-spacing:4px;font-size:11px;text-transform:uppercase}
+h1{font-size:clamp(56px,10vw,120px);line-height:.88;letter-spacing:-5px;margin:20px 0}
+h2{font-size:clamp(34px,5.2vw,66px);line-height:1;margin:14px 0 20px;letter-spacing:-2px}
+h3{color:var(--gold);margin:7px 0 9px;font-size:18px}
+p{color:var(--muted);line-height:1.7;margin:8px 0}
+small,.small{color:#aab3c2;font-size:11px;line-height:1.6}
+.orange{color:var(--orange)}.gold{color:var(--gold)}
+.lead{font-size:clamp(17px,2vw,22px);max-width:700px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #ff8b2b70;background:#ff8b2b12;color:#ffe0bc;padding:9px 14px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.card{background:linear-gradient(145deg,#171d29ed,#10151eeb);border:1px solid var(--line);border-radius:17px;padding:20px;position:relative;overflow:hidden;transition:transform .28s,border-color .28s,box-shadow .28s}
+.card:hover{transform:translateY(-6px);border-color:#ff8b2b88;box-shadow:0 16px 35px #0007}
+.card .emoji{font-size:30px;margin-bottom:7px}
+.card p{font-size:14px}
+.big{font-size:44px;font-weight:1000;color:var(--orange);line-height:1}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.stat{padding:17px;border-left:3px solid var(--orange);background:#ffffff08}
+.stat b{display:block;color:var(--gold);font-size:27px}
+.stat span{font-size:11px;color:var(--muted)}
+.player-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:20px}
+.player{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .3s,border-color .3s}
+.player:hover{transform:translateY(-7px);border-color:var(--orange)}
+.player img{width:100%;height:205px;object-fit:cover;object-position:top center;display:block;background:#202938}
+.player .info{padding:14px}
+.player h3{font-size:17px}
+.player .teamname{font-size:10px;letter-spacing:1px;color:var(--orange);font-weight:900}
+.player p{font-size:12px;margin-bottom:0}
+.team-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:20px}
+.team{background:var(--panel);border:1px solid var(--line);border-radius:15px;text-align:center;padding:18px 10px;transition:.25s}
+.team:hover{transform:translateY(-5px);border-color:var(--orange)}
+.team img{height:58px;width:58px;object-fit:contain;margin-bottom:8px;filter:drop-shadow(0 5px 8px #0008)}
+.team h3{font-size:13px;margin:0 0 5px}
+.team small{font-size:9px;letter-spacing:1px}
+.quote{font-size:clamp(24px,4vw,43px);font-weight:900;line-height:1.3;color:#ffe0b4;max-width:900px}
 .timeline{border-left:3px solid var(--orange);padding-left:22px;margin-top:20px}
-.event{margin-bottom:20px}
-.event b{color:var(--orange);font-size:23px}
-.controls{position:fixed;bottom:0;left:0;right:0;background:#090b10ed;border-top:1px solid #343b4a;display:flex;justify-content:space-between;align-items:center;padding:12px 5%;z-index:5}
-button{border:0;background:var(--orange);color:#17100a;padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.3;cursor:default}
-#count{color:var(--yellow);font-weight:bold}
-#dots{display:flex;gap:7px}
-.dot{width:9px;height:9px;background:#505767;border-radius:50%;cursor:pointer}
-.dot.on{background:var(--orange);box-shadow:0 0 10px var(--orange)}
-@media(max-width:700px){
-.slide{padding:5vh 5vw 90px}
-.grid,.player-grid{grid-template-columns:repeat(2,1fr)}
-.team-grid{grid-template-columns:repeat(2,1fr)}
-.two{grid-template-columns:1fr}
-#dots{display:none}
-.player img{height:125px}
+.event{margin:0 0 19px;position:relative}
+.event:before{content:"";position:absolute;width:10px;height:10px;background:var(--gold);border-radius:50%;left:-29px;top:5px}
+.event b{color:var(--orange);font-size:20px}
+.event p{font-size:14px}
+.image-strip{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;margin-top:20px;height:185px}
+.image-strip img{width:100%;height:100%;object-fit:cover;border-radius:15px;border:1px solid #ffffff22}
+.ball{position:fixed;z-index:-1;right:5vw;bottom:13vh;width:clamp(90px,13vw,180px);opacity:.12;animation:float 5s ease-in-out infinite;pointer-events:none}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-12deg)}50%{transform:translateY(-24px) rotate(18deg)}}
+.controls{position:fixed;z-index:25;bottom:0;left:0;right:0;min-height:68px;background:#080a0fee;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:10px 5vw;backdrop-filter:blur(14px)}
+.controls button,.iconbtn{border:1px solid #ffffff1e;background:#171d28;color:white;padding:11px 16px;border-radius:9px;font-weight:800;cursor:pointer;transition:.2s}
+.controls button:hover,.iconbtn:hover{background:var(--orange);color:#17100a}
+.controls button:disabled{opacity:.3;cursor:default}
+#count{color:var(--gold);font-weight:900;font-size:12px;letter-spacing:2px}
+#dots{display:flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;background:#4b5565;border-radius:50%;cursor:pointer;transition:.2s}
+.dot.on{width:25px;border-radius:10px;background:var(--orange);box-shadow:0 0 12px #ff8b2b80}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.slide.active .reveal{opacity:1;transform:none}
+.slide.active .reveal:nth-child(2){transition-delay:.08s}
+.slide.active .reveal:nth-child(3){transition-delay:.16s}
+.slide.active .reveal:nth-child(4){transition-delay:.24s}
+.slide.active .reveal:nth-child(5){transition-delay:.32s}
+@media(max-width:760px){
+ .topbar{padding:0 4vw}.topright .hint{display:none}
+ .slide{padding:82px 5vw 100px;min-height:520px}
+ h1{letter-spacing:-3px}
+ .grid,.player-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .two{grid-template-columns:1fr;gap:10px}
+ .card{padding:15px}.player img{height:145px}
+ .statrow{gap:7px}.stat{padding:12px}.stat b{font-size:22px}
+ #dots{display:none}.controls{padding:10px 4vw}
+ .image-strip{height:120px;gap:7px}
 }
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="deck">
-
-<!-- 01 -->
+<header class="topbar">
+ <div class="brand">GP <span>·</span> MY BASKETBALL WORLD</div>
+ <div class="topright"><span class="hint">← → ĐỂ CHUYỂN SLIDE</span><button class="iconbtn" id="fullBtn" title="Toàn màn hình">⛶</button></div>
+</header>
+<div class="progress"><span id="progressBar"></span></div>
+<svg class="ball" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#e97822" stroke="#ffc06c" stroke-width="2"/><path d="M4 50h92M50 3v94M17 17c25 18 41 48 46 67M83 17C58 35 42 65 37 84" fill="none" stroke="#24170e" stroke-width="3.2"/></svg>
+<main class="deck">
 <section class="slide hero active">
-<div class="hero-content">
-<div class="tag">🏀 WELCOME TO MY WORLD</div>
-<h1>MY<br><span class="orange">BASKETBALL</span><br>WORLD.</h1>
-<h2>I'm Gia Phú.</h2>
-<p>Không chỉ là một môn thể thao. Bóng rổ là đam mê, phong cách và nguồn cảm hứng của tôi.</p>
-<span class="pill">NBA FAN</span>
-<span class="pill">BASKETBALL LOVER</span>
-<span class="pill">NEVER GIVE UP</span>
-</div>
+ <div class="hero-inner">
+  <div class="tag reveal">🏀 Welcome to my world · 01 / 10</div>
+  <h1 class="reveal">MY<br><span class="orange">BASKETBALL</span><br>WORLD.</h1>
+  <h2 class="reveal">I'm <span class="gold">Gia Phú.</span></h2>
+  <p class="lead reveal">Không chỉ là một môn thể thao. Bóng rổ là đam mê, phong cách và nguồn cảm hứng của tôi.</p>
+  <div class="pills reveal"><span class="pill">🏀 NBA FAN</span><span class="pill">BASKETBALL LOVER</span><span class="pill">NEVER GIVE UP</span></div>
+ </div>
 </section>
-
-<!-- 02 -->
 <section class="slide">
-<div class="tag">02 / ABOUT ME</div>
-<h2>WHO IS <span class="orange">GIA PHÚ?</span></h2>
-<div class="two">
-<div class="card">
-<div class="emoji">😎</div>
-<h3>Thông tin cá nhân</h3>
-<p><b>Họ tên:</b> Nguyễn Thế Gia Phú</p>
-<p><b>Biệt danh:</b> Phú</p>
-<p><b>Sở thích lớn:</b> Bóng rổ và NBA</p>
-<p><b>Phong cách:</b> Năng động, vui vẻ</p>
-</div>
-<div class="card">
-<div class="emoji">🏀</div>
-<h3>Thế giới của tôi</h3>
-<p>Tôi yêu thích bóng rổ vì tốc độ, kỹ thuật, tinh thần đồng đội và những khoảnh khắc bùng nổ trên sân đấu.</p>
-<p>NBA là nơi khiến niềm đam mê ấy trở nên đặc biệt hơn.</p>
-</div>
-</div>
+ <div class="tag reveal">02 / About me</div><h2 class="reveal">WHO IS <span class="orange">GIA PHÚ?</span></h2>
+ <div class="two reveal">
+  <div class="card"><div class="emoji">😎</div><h3>Thông tin cá nhân</h3><p><b>Họ tên:</b> Nguyễn Thế Gia Phú</p><p><b>Biệt danh:</b> Phú</p><p><b>Lớp:</b> 10A06</p><p><b>Sở thích lớn:</b> Bóng rổ và NBA</p><p><b>Phong cách:</b> Năng động, vui vẻ</p></div>
+  <div class="card"><div class="emoji">🏀</div><h3>Thế giới của tôi</h3><p>Tôi yêu thích bóng rổ vì tốc độ, kỹ thuật, tinh thần đồng đội và những khoảnh khắc bùng nổ trên sân đấu.</p><p>NBA là nơi khiến niềm đam mê ấy trở nên đặc biệt hơn. Mỗi trận đấu đều có điều mới để học hỏi.</p></div>
+ </div>
+ <div class="statrow reveal"><div class="stat"><b>TEAM</b><span>Tinh thần đồng đội</span></div><div class="stat"><b>SKILL</b><span>Không ngừng luyện tập</span></div><div class="stat"><b>PASSION</b><span>Yêu bóng rổ</span></div></div>
 </section>
-
-<!-- 03 -->
 <section class="slide">
-<div class="tag">03 / MY PERSONALITY</div>
-<h2>MY <span class="orange">PERSONALITY.</span></h2>
-<div class="grid">
-<div class="card"><div class="emoji">🔥</div><h3>Nhiệt huyết</h3><p>Khi đã thích điều gì, tôi luôn muốn thử sức hết mình.</p></div>
-<div class="card"><div class="emoji">😂</div><h3>Hài hước</h3><p>Thích tạo tiếng cười và làm không khí vui vẻ hơn.</p></div>
-<div class="card"><div class="emoji">🤝</div><h3>Đồng đội</h3><p>Tôi thích tinh thần phối hợp và hỗ trợ lẫn nhau.</p></div>
-<div class="card"><div class="emoji">🎯</div><h3>Thích thử thách</h3><p>Không ngại học những kỹ năng mới.</p></div>
-<div class="card"><div class="emoji">😴</div><h3>Đôi khi lười</h3><p>Có lúc chỉ muốn nằm chill và xem highlight NBA.</p></div>
-<div class="card"><div class="emoji">💪</div><h3>Không bỏ cuộc</h3><p>Luôn cố gắng tiến bộ từng chút một.</p></div>
-</div>
+ <div class="tag reveal">03 / My personality</div><h2 class="reveal">MY <span class="orange">PERSONALITY.</span></h2>
+ <div class="grid reveal">
+  <div class="card"><div class="emoji">🔥</div><h3>Nhiệt huyết</h3><p>Khi đã thích điều gì, tôi luôn muốn thử sức hết mình.</p></div>
+  <div class="card"><div class="emoji">😂</div><h3>Hài hước</h3><p>Thích tạo tiếng cười và làm không khí vui vẻ hơn.</p></div>
+  <div class="card"><div class="emoji">🤝</div><h3>Đồng đội</h3><p>Tôi thích tinh thần phối hợp và hỗ trợ lẫn nhau.</p></div>
+  <div class="card"><div class="emoji">🎯</div><h3>Thích thử thách</h3><p>Không ngại học những kỹ năng mới.</p></div>
+  <div class="card"><div class="emoji">😴</div><h3>Đôi khi lười</h3><p>Có lúc chỉ muốn nằm chill và xem highlight NBA.</p></div>
+  <div class="card"><div class="emoji">💪</div><h3>Không bỏ cuộc</h3><p>Luôn cố gắng tiến bộ từng chút một.</p></div>
+ </div>
 </section>
-
-<!-- 04 -->
 <section class="slide hero">
-<div>
-<div class="tag">04 / MY HOBBIES</div>
-<h2>MORE THAN<br><span class="orange">A HOBBY.</span></h2>
-<div class="grid">
-<div class="card"><div class="emoji">🏀</div><h3>Chơi bóng rổ</h3><p>Tập ném rổ, dẫn bóng và cải thiện kỹ thuật.</p></div>
-<div class="card"><div class="emoji">📺</div><h3>Xem NBA</h3><p>Theo dõi các trận đấu và những pha bóng đỉnh cao.</p></div>
-<div class="card"><div class="emoji">👟</div><h3>Giày bóng rổ</h3><p>Thích tìm hiểu sneaker và giày signature.</p></div>
-<div class="card"><div class="emoji">🎮</div><h3>Giải trí</h3><p>Chơi game và thư giãn cùng bạn bè.</p></div>
-<div class="card"><div class="emoji">🎧</div><h3>Nghe nhạc</h3><p>Âm nhạc giúp tôi có thêm năng lượng.</p></div>
-<div class="card"><div class="emoji">📱</div><h3>Công nghệ</h3><p>Thích khám phá những điều mới trên Internet.</p></div>
-</div>
-</div>
+ <div class="tag reveal">04 / My hobbies</div><h2 class="reveal">MORE THAN<br><span class="orange">A HOBBY.</span></h2>
+ <div class="grid reveal">
+  <div class="card"><div class="emoji">🏀</div><h3>Chơi bóng rổ</h3><p>Tập ném rổ, dẫn bóng và cải thiện kỹ thuật.</p></div>
+  <div class="card"><div class="emoji">📺</div><h3>Xem NBA</h3><p>Theo dõi các trận đấu và những pha bóng đỉnh cao.</p></div>
+  <div class="card"><div class="emoji">👟</div><h3>Giày bóng rổ</h3><p>Thích tìm hiểu sneaker và giày signature.</p></div>
+  <div class="card"><div class="emoji">🎮</div><h3>Giải trí</h3><p>Chơi game và thư giãn cùng bạn bè.</p></div>
+  <div class="card"><div class="emoji">🎧</div><h3>Nghe nhạc</h3><p>Âm nhạc giúp tôi có thêm năng lượng.</p></div>
+  <div class="card"><div class="emoji">📱</div><h3>Công nghệ</h3><p>Thích khám phá những điều mới trên Internet.</p></div>
+ </div>
+ <div class="image-strip reveal"><img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?w=900&q=80" alt="Basketball game"><img src="https://images.unsplash.com/photo-1504450758481-7338eba7524a?w=800&q=80" alt="Basketball player"><img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=800&q=80" alt="Sports training"></div>
 </section>
-
-<!-- 05 -->
 <section class="slide">
-<div class="tag">05 / NBA IDOLS</div>
-<h2>MY <span class="orange">BASKETBALL IDOLS.</span></h2>
-<p>Những ngôi sao truyền cảm hứng cho người yêu bóng rổ trên toàn thế giới.</p>
-<div class="player-grid">
-<div class="player">
-<img src="https://images.unsplash.com/photo-1504450758481-7338eba7524a?w=700" alt="Basketball player" loading="lazy">
-<div><h3>Stephen Curry</h3><small>GOLDEN STATE WARRIORS · POINT GUARD</small><p>Nổi tiếng với khả năng ném 3 điểm và di chuyển không bóng.</p></div>
-</div>
-<div class="player">
-<img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?w=700" alt="Basketball action" loading="lazy">
-<div><h3>LeBron James</h3><small>LOS ANGELES LAKERS · FORWARD</small><p>Ngôi sao toàn diện với sức mạnh, nhãn quan và sự bền bỉ.</p></div>
-</div>
-<div class="player">
-<img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=700" alt="Basketball court" loading="lazy">
-<div><h3>Michael Jordan</h3><small>CHICAGO BULLS · LEGEND</small><p>Biểu tượng bóng rổ với 6 chức vô địch NBA.</p></div>
-</div>
-<div class="player">
-<img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=700" alt="Sports court" loading="lazy">
-<div><h3>Kobe Bryant</h3><small>LOS ANGELES LAKERS · LEGEND</small><p>Được nhớ đến với tinh thần Mamba Mentality.</p></div>
-</div>
-<div class="player">
-<img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?w=700" alt="Basketball" loading="lazy">
-<div><h3>Kevin Durant</h3><small>NBA STAR · FORWARD</small><p>Khả năng ghi điểm đa dạng và kỹ năng ném bóng xuất sắc.</p></div>
-</div>
-<div class="player">
-<img src="https://images.unsplash.com/photo-1504450758481-7338eba7524a?w=700" alt="Basketball player" loading="lazy">
-<div><h3>Giannis Antetokounmpo</h3><small>MILWAUKEE BUCKS · FORWARD</small><p>Nổi bật với sức mạnh, tốc độ và khả năng tấn công rổ.</p></div>
-</div>
-</div>
-<p><small>*Ảnh trong các thẻ là ảnh minh họa bóng rổ, không phải chân dung xác thực của từng cầu thủ.</small></p>
+ <div class="tag reveal">05 / NBA idols</div><h2 class="reveal">MY <span class="orange">BASKETBALL IDOLS.</span></h2>
+ <p class="reveal">Những ngôi sao truyền cảm hứng cho người yêu bóng rổ trên toàn thế giới.</p>
+ <div class="player-grid reveal">
+  <article class="player"><img src="https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png" alt="Stephen Curry" loading="lazy"><div class="info"><h3>Stephen Curry</h3><div class="teamname">GOLDEN STATE WARRIORS · GUARD</div><p>Nổi tiếng với khả năng ném 3 điểm và di chuyển không bóng.</p></div></article>
+  <article class="player"><img src="https://cdn.nba.com/headshots/nba/latest/1040x760/2544.png" alt="LeBron James" loading="lazy"><div class="info"><h3>LeBron James</h3><div class="teamname">LOS ANGELES LAKERS · FORWARD</div><p>Ngôi sao toàn diện với sức mạnh, nhãn quan và sự bền bỉ.</p></div></article>
+  <article class="player"><img src="https://cdn.nba.com/headshots/nba/latest/1040x760/893.png" alt="Michael Jordan" loading="lazy"><div class="info"><h3>Michael Jordan</h3><div class="teamname">CHICAGO BULLS · LEGEND</div><p>Biểu tượng bóng rổ với 6 chức vô địch NBA.</p></div></article>
+  <article class="player"><img src="https://cdn.nba.com/headshots/nba/latest/1040x760/977.png" alt="Kobe Bryant" loading="lazy"><div class="info"><h3>Kobe Bryant</h3><div class="teamname">LOS ANGELES LAKERS · LEGEND</div><p>Được nhớ đến với tinh thần Mamba Mentality.</p></div></article>
+  <article class="player"><img src="https://cdn.nba.com/headshots/nba/latest/1040x760/201142.png" alt="Kevin Durant" loading="lazy"><div class="info"><h3>Kevin Durant</h3><div class="teamname">NBA STAR · FORWARD</div><p>Khả năng ghi điểm đa dạng và kỹ năng ném bóng xuất sắc.</p></div></article>
+  <article class="player"><img src="https://cdn.nba.com/headshots/nba/latest/1040x760/203507.png" alt="Giannis Antetokounmpo" loading="lazy"><div class="info"><h3>Giannis Antetokounmpo</h3><div class="teamname">MILWAUKEE BUCKS · FORWARD</div><p>Nổi bật với sức mạnh, tốc độ và khả năng tấn công rổ.</p></div></article>
+ </div>
+ <p class="small reveal">Ảnh chân dung cầu thủ lấy từ NBA.com. Một số ảnh có thể không hiển thị nếu máy chủ bên ngoài thay đổi đường dẫn.</p>
 </section>
-
-<!-- 06 -->
 <section class="slide">
-<div class="tag">06 / MY FAVORITE TEAMS</div>
-<h2>NBA <span class="orange">TEAMS.</span></h2>
-<p>Một vài đội bóng nổi bật mà người hâm mộ NBA thường nhắc đến.</p>
-<div class="team-grid">
-<div class="team"><div class="logo">☘️</div><h3>Boston Celtics</h3><small>GREEN PRIDE</small></div>
-<div class="team"><div class="logo">💜</div><h3>Los Angeles Lakers</h3><small>LA PURPLE & GOLD</small></div>
-<div class="team"><div class="logo">🌉</div><h3>Golden State Warriors</h3><small>STRENGTH IN NUMBERS</small></div>
-<div class="team"><div class="logo">🐂</div><h3>Chicago Bulls</h3><small>THE WINDY CITY</small></div>
-<div class="team"><div class="logo">🔥</div><h3>Miami Heat</h3><small>HEAT CULTURE</small></div>
-<div class="team"><div class="logo">🦌</div><h3>Milwaukee Bucks</h3><small>FEAR THE DEER</small></div>
-<div class="team"><div class="logo">🗽</div><h3>New York Knicks</h3><small>NEW YORK CITY</small></div>
-<div class="team"><div class="logo">⛰️</div><h3>Denver Nuggets</h3><small>MILE HIGH CITY</small></div>
-</div>
+ <div class="tag reveal">06 / My favorite teams</div><h2 class="reveal">NBA <span class="orange">TEAMS.</span></h2>
+ <p class="reveal">Một vài đội bóng nổi bật trong lịch sử và văn hóa NBA.</p>
+ <div class="team-grid reveal">
+  <div class="team"><img src="https://cdn.nba.com/logos/nba/1610612738/primary/L/logo.svg" alt="Boston Celtics"><h3>Boston Celtics</h3><small>GREEN PRIDE</small></div>
+  <div class="team"><img src="https://cdn.nba.com/logos/nba/1610612747/primary/L/logo.svg" alt="Los Angeles Lakers"><h3>Los Angeles Lakers</h3><small>PURPLE & GOLD</small></div>
+  <div class="team"><img src="https://cdn.nba.com/logos/nba/1610612744/primary/L/logo.svg" alt="Golden State Warriors"><h3>Golden State Warriors</h3><small>WARRIORS</small></div>
+  <div class="team"><img src="https://cdn.nba.com/logos/nba/1610612741/primary/L/logo.svg" alt="Chicago Bulls"><h3>Chicago Bulls</h3><small>THE WINDY CITY</small></div>
+  <div class="team"><img src="https://cdn.nba.com/logos/nba/1610612748/primary/L/logo.svg" alt="Miami Heat"><h3>Miami Heat</h3><small>HEAT CULTURE</small></div>
+  <div class="team"><img src="https://cdn.nba.com/logos/nba/1610612749/primary/L/logo.svg" alt="Milwaukee Bucks"><h3>Milwaukee Bucks</h3><small>FEAR THE DEER</small></div>
+  <div class="team"><img src="https://cdn.nba.com/logos/nba/1610612752/primary/L/logo.svg" alt="New York Knicks"><h3>New York Knicks</h3><small>NEW YORK CITY</small></div>
+  <div class="team"><img src="https://cdn.nba.com/logos/nba/1610612743/primary/L/logo.svg" alt="Denver Nuggets"><h3>Denver Nuggets</h3><small>MILE HIGH CITY</small></div>
+ </div>
 </section>
-
-<!-- 07 -->
 <section class="slide">
-<div class="tag">07 / NBA LEGENDS</div>
-<h2>THE <span class="orange">LEGENDS.</span></h2>
-<div class="grid">
-<div class="card"><div class="big">23</div><h3>Michael Jordan</h3><p>6 lần vô địch NBA cùng Chicago Bulls. Một biểu tượng của bóng rổ.</p></div>
-<div class="card"><div class="big">24</div><h3>Kobe Bryant</h3><p>5 lần vô địch NBA cùng Lakers. Tinh thần Mamba Mentality.</p></div>
-<div class="card"><div class="big">30</div><h3>Stephen Curry</h3><p>Người thay đổi cách bóng rổ hiện đại nhìn nhận cú ném 3 điểm.</p></div>
-<div class="card"><div class="big">23</div><h3>LeBron James</h3><p>4 lần vô địch NBA và là một trong những cầu thủ toàn diện nhất.</p></div>
-<div class="card"><div class="big">33</div><h3>Kareem Abdul-Jabbar</h3><p>Huyền thoại với cú skyhook trứ danh.</p></div>
-<div class="card"><div class="big">32</div><h3>Magic Johnson</h3><p>Hậu vệ dẫn bóng huyền thoại với khả năng chuyền bóng xuất sắc.</p></div>
-</div>
+ <div class="tag reveal">07 / NBA legends</div><h2 class="reveal">THE <span class="orange">LEGENDS.</span></h2>
+ <div class="grid reveal">
+  <div class="card"><div class="big">23</div><h3>Michael Jordan</h3><p>6 lần vô địch NBA cùng Chicago Bulls. Một biểu tượng của bóng rổ.</p></div>
+  <div class="card"><div class="big">24</div><h3>Kobe Bryant</h3><p>5 lần vô địch NBA cùng Lakers. Tinh thần Mamba Mentality.</p></div>
+  <div class="card"><div class="big">30</div><h3>Stephen Curry</h3><p>Người góp phần thay đổi cách bóng rổ hiện đại nhìn nhận cú ném 3 điểm.</p></div>
+  <div class="card"><div class="big">23</div><h3>LeBron James</h3><p>4 lần vô địch NBA và là một trong những cầu thủ toàn diện nhất.</p></div>
+  <div class="card"><div class="big">33</div><h3>Kareem Abdul-Jabbar</h3><p>Huyền thoại với cú skyhook trứ danh và sự nghiệp bền bỉ.</p></div>
+  <div class="card"><div class="big">32</div><h3>Magic Johnson</h3><p>Hậu vệ dẫn bóng huyền thoại với khả năng chuyền bóng xuất sắc.</p></div>
+ </div>
 </section>
-
-<!-- 08 -->
 <section class="slide hero">
-<div>
-<div class="tag">08 / BASKETBALL CULTURE</div>
-<h2>THE CULTURE<br>OF <span class="orange">BASKETBALL.</span></h2>
-<div class="grid">
-<div class="card"><div class="emoji">👟</div><h3>Sneaker culture</h3><p>Jordan, Kobe, LeBron, Curry và những dòng giày signature.</p></div>
-<div class="card"><div class="emoji">👕</div><h3>Jersey</h3><p>Áo đấu mang màu sắc và lịch sử của mỗi đội bóng.</p></div>
-<div class="card"><div class="emoji">🎤</div><h3>Hip-hop</h3><p>Âm nhạc, thời trang và bóng rổ tạo nên văn hóa đường phố.</p></div>
-</div>
-</div>
+ <div class="tag reveal">08 / Basketball culture</div><h2 class="reveal">THE CULTURE<br>OF <span class="orange">BASKETBALL.</span></h2>
+ <div class="grid reveal">
+  <div class="card"><div class="emoji">👟</div><h3>Sneaker culture</h3><p>Jordan, Kobe, LeBron, Curry và những dòng giày signature tạo dấu ấn riêng.</p></div>
+  <div class="card"><div class="emoji">👕</div><h3>Jersey</h3><p>Áo đấu mang màu sắc, số áo và lịch sử của mỗi đội bóng.</p></div>
+  <div class="card"><div class="emoji">🎤</div><h3>Hip-hop</h3><p>Âm nhạc, thời trang và bóng rổ cùng tạo nên văn hóa đường phố.</p></div>
+  <div class="card"><div class="emoji">🌎</div><h3>Global game</h3><p>Bóng rổ kết nối người hâm mộ ở nhiều quốc gia và nền văn hóa.</p></div>
+  <div class="card"><div class="emoji">🏟️</div><h3>Arena vibes</h3><p>Không khí nhà thi đấu, tiếng cổ vũ và những khoảnh khắc nghẹt thở.</p></div>
+  <div class="card"><div class="emoji">📹</div><h3>Highlights</h3><p>Những pha úp rổ, block và cú ném quyết định luôn đầy cảm xúc.</p></div>
+ </div>
 </section>
-
-<!-- 09 -->
 <section class="slide">
-<div class="tag">09 / MY DREAMS</div>
-<h2>MY <span class="orange">GOALS.</span></h2>
-<p>Bóng rổ dạy tôi rằng thành công không đến chỉ sau một cú ném. Đó là kết quả của sự luyện tập và kiên trì.</p>
-<div class="grid">
-<div class="card"><div class="emoji">🏀</div><h3>Kỹ năng</h3><p>Cải thiện khả năng dẫn bóng, ném rổ và phòng thủ.</p></div>
-<div class="card"><div class="emoji">💪</div><h3>Thể lực</h3><p>Rèn luyện sức bền, tốc độ và sức mạnh.</p></div>
-<div class="card"><div class="emoji">🤝</div><h3>Đồng đội</h3><p>Học cách phối hợp và hỗ trợ những người xung quanh.</p></div>
-</div>
-<div class="card" style="margin-top:18px">
-<p style="font-size:23px;color:#ffd166;font-weight:bold">"Hard work beats talent when talent doesn't work hard."</p>
-<p>Chăm chỉ sẽ tạo nên khác biệt.</p>
-</div>
+ <div class="tag reveal">09 / My dreams</div><h2 class="reveal">MY <span class="orange">GOALS.</span></h2>
+ <p class="lead reveal">Bóng rổ dạy tôi rằng thành công không đến chỉ sau một cú ném. Đó là kết quả của sự luyện tập và kiên trì.</p>
+ <div class="two reveal">
+  <div class="card"><div class="emoji">🏀</div><h3>Kỹ năng</h3><p>Cải thiện khả năng dẫn bóng, ném rổ và phòng thủ.</p></div>
+  <div class="card"><div class="emoji">💪</div><h3>Thể lực</h3><p>Rèn luyện sức bền, tốc độ và sức mạnh.</p></div>
+  <div class="card"><div class="emoji">🤝</div><h3>Đồng đội</h3><p>Học cách phối hợp và hỗ trợ những người xung quanh.</p></div>
+  <div class="card"><div class="emoji">📈</div><h3>Tiến bộ</h3><p>Kiên trì luyện tập và tự tin thử thách bản thân.</p></div>
+ </div>
+ <div class="card reveal" style="margin-top:18px"><p class="quote">“Hard work beats talent when talent doesn't work hard.”</p><p>Chăm chỉ sẽ tạo nên khác biệt.</p></div>
 </section>
-
-<!-- 10 -->
 <section class="slide hero">
-<div>
-<div class="tag">10 / THE FINAL BUZZER</div>
-<h1>THANK<br><span class="orange">YOU!</span></h1>
-<h2>SEE YOU ON THE COURT. 🏀</h2>
-<p>Cảm ơn mọi người đã lắng nghe. Đó là thế giới bóng rổ của tôi!</p>
-<span class="pill">LOVE THE GAME</span>
-<span class="pill">MAMBA MENTALITY</span>
-</div>
+ <div class="hero-inner">
+  <div class="tag reveal">10 / The final buzzer</div>
+  <h1 class="reveal">THANK<br><span class="orange">YOU!</span></h1>
+  <h2 class="reveal">SEE YOU ON THE COURT. 🏀</h2>
+  <p class="lead reveal">Cảm ơn mọi người đã lắng nghe. Đó là thế giới bóng rổ của tôi!</p>
+  <div class="pills reveal"><span class="pill">LOVE THE GAME</span><span class="pill">MAMBA MENTALITY</span><span class="pill">NEVER STOP</span></div>
+ </div>
 </section>
-
-</div>
-
-<div class="controls">
-<button id="prev" onclick="move(-1)">← Trước</button>
-<div id="dots"></div>
-<span id="count">01 / 10</span>
-<button id="next" onclick="move(1)">Tiếp theo →</button>
-</div>
-
+</main>
+<footer class="controls">
+ <button id="prev" onclick="move(-1)">← Trước</button>
+ <div id="dots" aria-label="Điều hướng slide"></div>
+ <span id="count">01 / 10</span>
+ <button id="next" onclick="move(1)">Tiếp theo →</button>
+</footer>
 <script>
 const slides=[...document.querySelectorAll('.slide')];
 const dots=document.getElementById('dots');
-let current=0;
-slides.forEach((s,i)=>{
- const d=document.createElement('span');
- d.className='dot'+(i===0?' on':'');
- d.onclick=()=>show(i);
- dots.appendChild(d);
-});
+let current=0,touchStartX=0;
+slides.forEach((s,i)=>{const d=document.createElement('button');d.className='dot'+(i===0?' on':'');d.setAttribute('aria-label','Đến slide '+(i+1));d.onclick=()=>show(i);dots.appendChild(d)});
 function show(n){
  current=Math.max(0,Math.min(slides.length-1,n));
- slides.forEach((s,i)=>s.classList.toggle('active',i===current));
+ slides.forEach((s,i)=>{s.classList.toggle('active',i===current);if(i===current)s.scrollTop=0});
  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===current));
- document.getElementById('count').textContent=
- String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+ document.getElementById('count').textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
  document.getElementById('prev').disabled=current===0;
  document.getElementById('next').disabled=current===slides.length-1;
+ document.getElementById('progressBar').style.width=((current+1)/slides.length*100)+'%';
 }
 function move(n){show(current+n)}
 document.addEventListener('keydown',e=>{
- if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();move(1)}
- if(e.key==='ArrowLeft')move(-1);
- if(e.key==='Home')show(0);
- if(e.key==='End')show(slides.length-1);
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();move(1)}
+ if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();move(-1)}
+ if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);
+});
+document.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX},{passive:true});
+document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchStartX;if(Math.abs(dx)>70)move(dx<0?1:-1)},{passive:true});
+document.getElementById('fullBtn').addEventListener('click',async()=>{
+ try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){alert('Trình duyệt không hỗ trợ chế độ toàn màn hình.')}
 });
 show(0);
 </script>
