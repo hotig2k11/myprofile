@@ -3,252 +3,455 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090b10">
-<title>MY BASKETBALL WORLD | Gia Phú</title>
+<meta name="theme-color" content="#101c2c">
+<meta name="description" content="Website thuyết trình của Nguyễn Thế Gia Phú: giới thiệu bản thân và khám phá chủ đề Vectơ Toán 10.">
+<title>GIA PHÚ — MY STORY & VECTOR JOURNEY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#080a0f;--panel:#141923;--line:#293243;--orange:#ff8b2b;--gold:#ffd166;--muted:#b7c0cf;--white:#f7f8fb}
+:root{--ink:#101c2c;--ink2:#182a40;--paper:#f4f1e9;--white:#fffdf8;--teal:#62d6c7;--lime:#d7f36a;--muted:#aab8c7;--line:rgba(255,255,255,.14);--darkline:rgba(16,28,44,.14);--shadow:0 24px 70px #07132135}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;overflow:hidden}
+body{margin:0;background:var(--ink);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;overflow:hidden}
 button{font:inherit}
-.topbar{position:fixed;z-index:20;top:0;left:0;right:0;height:58px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;background:#080a0fdd;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
-.brand{font-size:12px;font-weight:900;letter-spacing:2px}.brand span{color:var(--orange)}
-.topright{display:flex;align-items:center;gap:14px;color:#aeb7c7;font-size:12px}
-.progress{position:fixed;z-index:30;top:57px;left:0;width:100%;height:3px;background:#ffffff12}
-.progress span{display:block;height:100%;width:10%;background:linear-gradient(90deg,var(--orange),var(--gold));transition:width .45s}
-.deck{height:100vh}
-.slide{display:none;height:100vh;min-height:560px;padding:95px 8vw 105px;overflow-y:auto;position:relative;isolation:isolate}
-.slide.active{display:flex;flex-direction:column;justify-content:center;animation:slideIn .55s cubic-bezier(.2,.8,.2,1)}
-@keyframes slideIn{from{opacity:0;transform:translateY(22px) scale(.99)}to{opacity:1;transform:none}}
-.slide:before{content:"";position:absolute;z-index:-2;width:360px;height:360px;border-radius:50%;background:#ff8b2b20;filter:blur(90px);right:-70px;top:12%}
-.slide:after{content:"";position:absolute;z-index:-2;width:260px;height:260px;border-radius:50%;background:#2b65ff12;filter:blur(90px);left:-100px;bottom:2%}
-.hero{background:linear-gradient(90deg,#080a0ff2 0%,#080a0fce 52%,#080a0f80 100%),url('https://images.unsplash.com/photo-1546519638-68e109498ffc?w=2000&q=85') center/cover}
-.hero:before{width:520px;height:520px;right:2%;top:20%;background:#ff8b2b30}
-.hero-inner{max-width:920px}
-.tag{color:var(--orange);font-weight:900;letter-spacing:4px;font-size:11px;text-transform:uppercase}
-h1{font-size:clamp(56px,10vw,120px);line-height:.88;letter-spacing:-5px;margin:20px 0}
-h2{font-size:clamp(34px,5.2vw,66px);line-height:1;margin:14px 0 20px;letter-spacing:-2px}
-h3{color:var(--gold);margin:7px 0 9px;font-size:18px}
-p{color:var(--muted);line-height:1.7;margin:8px 0}
-small,.small{color:#aab3c2;font-size:11px;line-height:1.6}
-.orange{color:var(--orange)}.gold{color:var(--gold)}
-.lead{font-size:clamp(17px,2vw,22px);max-width:700px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #ff8b2b70;background:#ff8b2b12;color:#ffe0bc;padding:9px 14px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:20px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-.card{background:linear-gradient(145deg,#171d29ed,#10151eeb);border:1px solid var(--line);border-radius:17px;padding:20px;position:relative;overflow:hidden;transition:transform .28s,border-color .28s,box-shadow .28s}
-.card:hover{transform:translateY(-6px);border-color:#ff8b2b88;box-shadow:0 16px 35px #0007}
-.card .emoji{font-size:30px;margin-bottom:7px}
-.card p{font-size:14px}
-.big{font-size:44px;font-weight:1000;color:var(--orange);line-height:1}
-.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
-.stat{padding:17px;border-left:3px solid var(--orange);background:#ffffff08}
-.stat b{display:block;color:var(--gold);font-size:27px}
+.topbar{position:fixed;z-index:50;top:0;left:0;right:0;height:66px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;background:rgba(13,25,40,.84);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font:700 12px 'Space Grotesk',sans-serif;letter-spacing:2px}
+.brand-mark{width:28px;height:28px;border-radius:9px;background:var(--teal);color:var(--ink);display:grid;place-items:center;font-weight:900;font-size:14px}
+.top-actions{display:flex;align-items:center;gap:10px;color:#c2cfdb;font-size:11px}
+.top-actions button,.control-btn{border:1px solid var(--line);background:#ffffff0b;color:var(--white);padding:10px 14px;border-radius:11px;cursor:pointer;transition:.25s}
+.top-actions button:hover,.control-btn:hover{background:var(--teal);color:var(--ink);transform:translateY(-2px)}
+.progress-track{position:fixed;z-index:55;top:65px;left:0;right:0;height:3px;background:#ffffff14}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--lime));transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.deck{height:100svh;position:relative}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:100px 9vw 105px;overflow-y:auto;overflow-x:hidden;visibility:hidden;opacity:0;transform:translateX(5%);pointer-events:none;transition:opacity .55s ease,transform .65s cubic-bezier(.2,.8,.2,1),visibility .55s}
+.slide.active{visibility:visible;opacity:1;transform:translateX(0);pointer-events:auto;z-index:2}
+.slide.exit-left{transform:translateX(-5%);opacity:0}
+.slide.paper{background:var(--paper);color:var(--ink)}
+.slide.paper p{color:#526174}
+.slide:before{content:"";position:absolute;z-index:-1;width:440px;height:440px;border-radius:50%;right:-170px;top:12%;background:#62d6c71c;filter:blur(45px);pointer-events:none}
+.slide:after{content:"";position:absolute;z-index:-1;width:320px;height:320px;border-radius:50%;left:-170px;bottom:-100px;background:#d7f36a12;filter:blur(55px);pointer-events:none}
+.slide.paper:before{background:#62d6c733}.slide.paper:after{background:#a5c4d833}
+.hero{background:linear-gradient(110deg,rgba(10,24,39,.96) 0%,rgba(10,24,39,.83) 48%,rgba(10,24,39,.32) 100%),url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero:before{width:560px;height:560px;right:5%;top:10%;background:#62d6c725}
+.hero-inner{max-width:900px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--teal);font:700 11px 'Space Grotesk',sans-serif;letter-spacing:3px;text-transform:uppercase}
+.eyebrow:before{content:"";width:28px;height:2px;background:var(--lime)}
+.paper .eyebrow{color:#168f83}
+h1,h2,h3,p{margin-top:0}
+h1{font:700 clamp(54px,9vw,112px)/.94 'Space Grotesk',sans-serif;letter-spacing:-5px;margin:22px 0}
+h2{font:700 clamp(34px,5vw,62px)/1.04 'Space Grotesk',sans-serif;letter-spacing:-2.5px;margin:14px 0 20px}
+h3{font-size:17px;margin:0 0 9px}
+p{color:#b8c5d2;line-height:1.75;margin:8px 0}
+.accent{color:var(--teal)}.lime{color:var(--lime)}
+.paper .accent{color:#148e82}.paper .lime{color:#73910d}
+.lead{font-size:clamp(16px,1.8vw,21px);max-width:720px}
+.subline{font:500 12px 'Space Grotesk',sans-serif;letter-spacing:2px;color:#d4e0e8;text-transform:uppercase}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.pill{padding:9px 14px;border:1px solid #62d6c766;border-radius:40px;background:#62d6c712;color:#dcfff9;font-size:10px;font-weight:800;letter-spacing:1px}
+.paper .pill{color:#176e67;border-color:#168e8255;background:#168e820d}
+.layout-two{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.layout-two.reverse{grid-template-columns:.95fr 1.05fr}
+.photo-frame{position:relative;border-radius:24px;overflow:hidden;min-height:330px;background:#23384d;box-shadow:var(--shadow)}
+.photo-frame img{width:100%;height:100%;min-height:330px;object-fit:cover;display:block;transition:transform .8s}
+.photo-frame:hover img{transform:scale(1.045)}
+.photo-frame:after{content:"";position:absolute;inset:0;border:1px solid #ffffff25;border-radius:24px;pointer-events:none}
+.photo-label{position:absolute;left:17px;bottom:17px;background:#101c2cdd;color:white;padding:10px 13px;border-radius:10px;font-size:10px;letter-spacing:1px}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:20px}
+.info-card,.tile{padding:19px;border:1px solid var(--line);background:linear-gradient(145deg,#ffffff10,#ffffff05);border-radius:17px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.paper .info-card,.paper .tile{border-color:var(--darkline);background:#ffffffa8;box-shadow:0 12px 35px #15263a0c}
+.info-card:hover,.tile:hover{transform:translateY(-6px);border-color:var(--teal);box-shadow:0 15px 35px #06142135}
+.icon{font-size:27px;margin-bottom:12px}
+.info-card p,.tile p{font-size:13px;margin-bottom:0}
+.info-card strong{color:var(--lime)}
+.paper .info-card strong{color:#547000}
+.tile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.stat{padding:17px 18px;border-left:3px solid var(--teal);background:#ffffff0b}
+.paper .stat{background:#10263b08}
+.stat b{display:block;font:700 27px 'Space Grotesk',sans-serif;color:var(--lime);margin-bottom:4px}
+.paper .stat b{color:#168e82}
 .stat span{font-size:11px;color:var(--muted)}
-.player-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:20px}
-.player{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .3s,border-color .3s}
-.player:hover{transform:translateY(-7px);border-color:var(--orange)}
-.player img{width:100%;height:205px;object-fit:cover;object-position:top center;display:block;background:#202938}
-.player .info{padding:14px}
-.player h3{font-size:17px}
-.player .teamname{font-size:10px;letter-spacing:1px;color:var(--orange);font-weight:900}
-.player p{font-size:12px;margin-bottom:0}
-.team-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:20px}
-.team{background:var(--panel);border:1px solid var(--line);border-radius:15px;text-align:center;padding:18px 10px;transition:.25s}
-.team:hover{transform:translateY(-5px);border-color:var(--orange)}
-.team img{height:58px;width:58px;object-fit:contain;margin-bottom:8px;filter:drop-shadow(0 5px 8px #0008)}
-.team h3{font-size:13px;margin:0 0 5px}
-.team small{font-size:9px;letter-spacing:1px}
-.quote{font-size:clamp(24px,4vw,43px);font-weight:900;line-height:1.3;color:#ffe0b4;max-width:900px}
-.timeline{border-left:3px solid var(--orange);padding-left:22px;margin-top:20px}
-.event{margin:0 0 19px;position:relative}
-.event:before{content:"";position:absolute;width:10px;height:10px;background:var(--gold);border-radius:50%;left:-29px;top:5px}
-.event b{color:var(--orange);font-size:20px}
-.event p{font-size:14px}
-.image-strip{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;margin-top:20px;height:185px}
-.image-strip img{width:100%;height:100%;object-fit:cover;border-radius:15px;border:1px solid #ffffff22}
-.ball{position:fixed;z-index:-1;right:5vw;bottom:13vh;width:clamp(90px,13vw,180px);opacity:.12;animation:float 5s ease-in-out infinite;pointer-events:none}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-12deg)}50%{transform:translateY(-24px) rotate(18deg)}}
-.controls{position:fixed;z-index:25;bottom:0;left:0;right:0;min-height:68px;background:#080a0fee;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:10px 5vw;backdrop-filter:blur(14px)}
-.controls button,.iconbtn{border:1px solid #ffffff1e;background:#171d28;color:white;padding:11px 16px;border-radius:9px;font-weight:800;cursor:pointer;transition:.2s}
-.controls button:hover,.iconbtn:hover{background:var(--orange);color:#17100a}
-.controls button:disabled{opacity:.3;cursor:default}
-#count{color:var(--gold);font-weight:900;font-size:12px;letter-spacing:2px}
-#dots{display:flex;gap:8px;align-items:center}
-.dot{width:8px;height:8px;background:#4b5565;border-radius:50%;cursor:pointer;transition:.2s}
-.dot.on{width:25px;border-radius:10px;background:var(--orange);box-shadow:0 0 12px #ff8b2b80}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
-.slide.active .reveal{opacity:1;transform:none}
+.paper .stat span{color:#647286}
+.quote{font:600 clamp(22px,3vw,36px)/1.35 'Space Grotesk',sans-serif;color:var(--white);max-width:780px}
+.paper .quote{color:var(--ink)}
+.math-card{background:#fff;border:1px solid #d9e0e3;border-radius:18px;padding:20px;color:var(--ink);box-shadow:0 15px 35px #10243a12}
+.math-card p{color:#4c5d6b;font-size:14px}
+.formula{font:700 clamp(22px,3vw,34px) 'Space Grotesk',sans-serif;color:#138d82;letter-spacing:.5px;margin:10px 0}
+.vector-art{width:100%;height:auto;display:block}
+.diagram{background:#fff;border-radius:20px;padding:15px;box-shadow:var(--shadow);overflow:hidden}
+.step-list{display:grid;gap:11px;margin-top:18px}
+.step{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start}
+.step-num{width:34px;height:34px;border-radius:11px;background:var(--teal);color:var(--ink);display:grid;place-items:center;font-weight:900}
+.step p{font-size:13px;margin:2px 0}
+.split-number{font:700 clamp(48px,8vw,90px)/1 'Space Grotesk',sans-serif;color:var(--teal)}
+.image-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin-top:20px}
+.image-row img{width:100%;height:150px;object-fit:cover;border-radius:15px;transition:transform .3s}
+.image-row img:hover{transform:scale(1.025)}
+.slide-footer{position:absolute;bottom:88px;right:9vw;color:#ffffff65;font:600 10px 'Space Grotesk',sans-serif;letter-spacing:2px}
+.paper .slide-footer{color:#243a4e70}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
+.slide.active .reveal{opacity:1;transform:translateY(0)}
 .slide.active .reveal:nth-child(2){transition-delay:.08s}
 .slide.active .reveal:nth-child(3){transition-delay:.16s}
 .slide.active .reveal:nth-child(4){transition-delay:.24s}
 .slide.active .reveal:nth-child(5){transition-delay:.32s}
-@media(max-width:760px){
- .topbar{padding:0 4vw}.topright .hint{display:none}
- .slide{padding:82px 5vw 100px;min-height:520px}
+.slide.active .reveal:nth-child(6){transition-delay:.4s}
+.controls{position:fixed;z-index:60;left:0;right:0;bottom:0;min-height:72px;padding:10px 5vw;display:flex;align-items:center;justify-content:space-between;background:rgba(13,25,40,.92);backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+.control-btn{min-width:112px;font-size:12px;font-weight:700}
+.control-btn:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.center-controls{display:flex;align-items:center;gap:18px}
+#slideCount{font:700 12px 'Space Grotesk',sans-serif;color:var(--lime);letter-spacing:2px;min-width:65px;text-align:center}
+#dots{display:flex;gap:7px;align-items:center}
+.dot{width:7px;height:7px;padding:0;border:0;border-radius:20px;background:#ffffff45;cursor:pointer;transition:.3s}
+.dot.active{width:25px;background:var(--teal)}
+#progressText{font-size:10px;color:#aebdca;letter-spacing:1px}
+@media(max-width:800px){
+ .topbar{height:58px;padding:0 4vw}.progress-track{top:57px}
+ .slide{padding:86px 6vw 105px}
  h1{letter-spacing:-3px}
- .grid,.player-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .two{grid-template-columns:1fr;gap:10px}
- .card{padding:15px}.player img{height:145px}
- .statrow{gap:7px}.stat{padding:12px}.stat b{font-size:22px}
- #dots{display:none}.controls{padding:10px 4vw}
- .image-strip{height:120px;gap:7px}
+ .layout-two,.layout-two.reverse{grid-template-columns:1fr;gap:18px}
+ .photo-frame,.photo-frame img{min-height:210px;max-height:260px}
+ .tile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .info-grid{gap:9px}.info-card,.tile{padding:14px}
+ .stat-row{gap:7px}.stat{padding:12px}.stat b{font-size:22px}
+ .slide-footer{display:none}
+ #dots{display:none}
+ .controls{padding:9px 4vw;min-height:65px}
+ .control-btn{min-width:88px;padding:10px 11px}
+ .center-controls{gap:8px}
+ .image-row img{height:105px}
+}
+@media(max-width:480px){
+ .top-actions .hint{display:none}
+ .tile-grid{grid-template-columns:1fr 1fr}
+ .info-grid{grid-template-columns:1fr 1fr}
+ .info-card{padding:12px}.info-card p,.tile p{font-size:12px}
+ .photo-frame,.photo-frame img{min-height:175px}
+ .image-row{gap:7px}.image-row img{height:80px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header class="topbar">
- <div class="brand">GP <span>·</span> MY BASKETBALL WORLD</div>
- <div class="topright"><span class="hint">← → ĐỂ CHUYỂN SLIDE</span><button class="iconbtn" id="fullBtn" title="Toàn màn hình">⛶</button></div>
+ <div class="brand"><span class="brand-mark">GP</span><span>GIA PHÚ <span style="color:var(--teal)">/</span> MY STORY</span></div>
+ <div class="top-actions"><span class="hint">← → CHUYỂN SLIDE</span><button id="fullBtn" aria-label="Bật toàn màn hình" title="Toàn màn hình">⛶</button></div>
 </header>
-<div class="progress"><span id="progressBar"></span></div>
-<svg class="ball" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#e97822" stroke="#ffc06c" stroke-width="2"/><path d="M4 50h92M50 3v94M17 17c25 18 41 48 46 67M83 17C58 35 42 65 37 84" fill="none" stroke="#24170e" stroke-width="3.2"/></svg>
-<main class="deck">
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<main class="deck" id="deck">
 <section class="slide hero active">
  <div class="hero-inner">
-  <div class="tag reveal">🏀 Welcome to my world · 01 / 10</div>
-  <h1 class="reveal">MY<br><span class="orange">BASKETBALL</span><br>WORLD.</h1>
-  <h2 class="reveal">I'm <span class="gold">Gia Phú.</span></h2>
-  <p class="lead reveal">Không chỉ là một môn thể thao. Bóng rổ là đam mê, phong cách và nguồn cảm hứng của tôi.</p>
-  <div class="pills reveal"><span class="pill">🏀 NBA FAN</span><span class="pill">BASKETBALL LOVER</span><span class="pill">NEVER GIVE UP</span></div>
+  <div class="eyebrow reveal">A little introduction · 2026</div>
+  <h1 class="reveal">HELLO,<br><span class="accent">I'M GIA PHÚ.</span></h1>
+  <p class="lead reveal">Một chút về con người tôi, những điều tôi quan tâm và hành trình khám phá thế giới Toán học qua chủ đề Vectơ.</p>
+  <div class="pills reveal"><span class="pill">PERSONAL STORY</span><span class="pill">GRADE 10 MATH</span><span class="pill">VECTOR JOURNEY</span></div>
  </div>
+ <div class="slide-footer">01 — 14 / INTRODUCTION</div>
+</section>
+<section class="slide paper">
+ <div class="layout-two">
+  <div>
+   <div class="eyebrow reveal">01 / About me</div>
+   <h2 class="reveal">GẶP GỠ<br><span class="accent">GIA PHÚ.</span></h2>
+   <p class="lead reveal">Mình là Nguyễn Thế Gia Phú, một học sinh lớp 10 đang trong hành trình khám phá bản thân, học hỏi điều mới và xây dựng những mục tiêu cho tương lai.</p>
+   <div class="info-grid reveal">
+    <div class="info-card"><div class="icon">🙋</div><h3>Họ và tên</h3><p>Nguyễn Thế Gia Phú</p></div>
+    <div class="info-card"><div class="icon">🏫</div><h3>Lớp</h3><p>10A06</p></div>
+    <div class="info-card"><div class="icon">📚</div><h3>Cấp học</h3><p>Trung học phổ thông</p></div>
+    <div class="info-card"><div class="icon">🌱</div><h3>Châm ngôn</h3><p>Tiến bộ từng ngày</p></div>
+   </div>
+  </div>
+  <div class="photo-frame reveal"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1100&q=85" alt="Không gian học tập sáng tạo"><span class="photo-label">MY EVERYDAY JOURNEY</span></div>
+ </div>
+ <div class="slide-footer">02 / 14</div>
 </section>
 <section class="slide">
- <div class="tag reveal">02 / About me</div><h2 class="reveal">WHO IS <span class="orange">GIA PHÚ?</span></h2>
- <div class="two reveal">
-  <div class="card"><div class="emoji">😎</div><h3>Thông tin cá nhân</h3><p><b>Họ tên:</b> Nguyễn Thế Gia Phú</p><p><b>Biệt danh:</b> Phú</p><p><b>Lớp:</b> 10A06</p><p><b>Chiều cao:</b> Trên 1m80</p><p><b>Sở thích lớn:</b> Bóng rổ và NBA</p><p><b>Phong cách:</b> Năng động, vui vẻ</p></div>
-  <div class="card"><div class="emoji">🏀</div><h3>Thế giới của tôi</h3><p>Tôi yêu thích bóng rổ vì tốc độ, kỹ thuật, tinh thần đồng đội và những khoảnh khắc bùng nổ trên sân đấu.</p><p>NBA là nơi khiến niềm đam mê ấy trở nên đặc biệt hơn. Mỗi trận đấu đều có điều mới để học hỏi.</p></div>
+ <div class="eyebrow reveal">02 / Personality</div>
+ <h2 class="reveal">TÍNH CÁCH <span class="accent">CỦA TÔI.</span></h2>
+ <p class="lead reveal">Mỗi người đều có một màu sắc riêng. Đây là những nét tính cách mà mình luôn muốn phát huy.</p>
+ <div class="tile-grid reveal">
+  <article class="tile"><div class="icon">🔎</div><h3>Tò mò</h3><p>Thích tìm hiểu cách mọi thứ hoạt động và đặt câu hỏi khi gặp điều mới.</p></article>
+  <article class="tile"><div class="icon">😄</div><h3>Hòa đồng</h3><p>Trân trọng bạn bè, thích chia sẻ và tạo không khí thoải mái.</p></article>
+  <article class="tile"><div class="icon">🎯</div><h3>Có mục tiêu</h3><p>Khi đã xác định điều muốn làm, mình cố gắng theo đuổi đến cùng.</p></article>
+  <article class="tile"><div class="icon">🧩</div><h3>Thích sáng tạo</h3><p>Hứng thú với việc thử cách làm mới và biến ý tưởng thành sản phẩm.</p></article>
+  <article class="tile"><div class="icon">🌤️</div><h3>Lạc quan</h3><p>Cố gắng nhìn vào mặt tích cực và xem khó khăn là cơ hội học hỏi.</p></article>
+  <article class="tile"><div class="icon">📈</div><h3>Ham tiến bộ</h3><p>Muốn mỗi ngày mình đều hiểu thêm một điều và làm tốt hơn hôm qua.</p></article>
  </div>
- <div class="statrow reveal"><div class="stat"><b>TEAM</b><span>Tinh thần đồng đội</span></div><div class="stat"><b>SKILL</b><span>Không ngừng luyện tập</span></div><div class="stat"><b>1M80+</b><span>Chiều cao</span></div></div>
+ <div class="slide-footer">03 / 14</div>
+</section>
+<section class="slide paper">
+ <div class="layout-two reverse">
+  <div class="photo-frame reveal"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=85" alt="Máy tính và không gian làm việc sáng tạo"><span class="photo-label">IDEAS INTO ACTION</span></div>
+  <div>
+   <div class="eyebrow reveal">03 / My interests</div>
+   <h2 class="reveal">NHỮNG ĐIỀU<br><span class="accent">TÔI YÊU THÍCH.</span></h2>
+   <p class="lead reveal">Ngoài việc học, mình thích dành thời gian cho những hoạt động giúp đầu óc thư giãn và mở rộng góc nhìn.</p>
+   <div class="step-list reveal">
+    <div class="step"><span class="step-num">01</span><div><h3>Công nghệ</h3><p>Khám phá website, ứng dụng và những công cụ số thú vị.</p></div></div>
+    <div class="step"><span class="step-num">02</span><div><h3>Âm nhạc</h3><p>Nghe nhạc để thư giãn và nạp lại năng lượng.</p></div></div>
+    <div class="step"><span class="step-num">03</span><div><h3>Sáng tạo</h3><p>Thử thiết kế, xây dựng sản phẩm và biến ý tưởng thành hiện thực.</p></div></div>
+   </div>
+  </div>
+ </div>
+ <div class="slide-footer">04 / 14</div>
 </section>
 <section class="slide">
- <div class="tag reveal">03 / My personality</div><h2 class="reveal">MY <span class="orange">PERSONALITY.</span></h2>
- <div class="grid reveal">
-  <div class="card"><div class="emoji">🔥</div><h3>Nhiệt huyết</h3><p>Khi đã thích điều gì, tôi luôn muốn thử sức hết mình.</p></div>
-  <div class="card"><div class="emoji">😂</div><h3>Hài hước</h3><p>Thích tạo tiếng cười và làm không khí vui vẻ hơn.</p></div>
-  <div class="card"><div class="emoji">🤝</div><h3>Đồng đội</h3><p>Tôi thích tinh thần phối hợp và hỗ trợ lẫn nhau.</p></div>
-  <div class="card"><div class="emoji">🎯</div><h3>Thích thử thách</h3><p>Không ngại học những kỹ năng mới.</p></div>
-  <div class="card"><div class="emoji">😴</div><h3>Đôi khi lười</h3><p>Có lúc chỉ muốn nằm chill và xem highlight NBA.</p></div>
-  <div class="card"><div class="emoji">💪</div><h3>Không bỏ cuộc</h3><p>Luôn cố gắng tiến bộ từng chút một.</p></div>
+ <div class="eyebrow reveal">04 / My strengths</div>
+ <h2 class="reveal">ĐIỂM MẠNH & <span class="accent">THỬ THÁCH.</span></h2>
+ <p class="lead reveal">Hiểu bản thân là bước đầu để phát triển. Mình luôn cố gắng phát huy điểm mạnh và cải thiện những điều còn hạn chế.</p>
+ <div class="layout-two reveal" style="margin-top:22px">
+  <div class="info-card"><div class="icon">⚡</div><h3 class="lime">Điểm mạnh</h3><p>• Tiếp thu tốt khi được thực hành trực quan.</p><p>• Có hứng thú với công nghệ và ý tưởng mới.</p><p>• Sẵn sàng thử nghiệm, sửa lỗi và học từ trải nghiệm.</p></div>
+  <div class="info-card"><div class="icon">🛠️</div><h3 class="accent">Điều muốn cải thiện</h3><p>• Quản lý thời gian khoa học hơn.</p><p>• Kiên trì với những nhiệm vụ dài hơi.</p><p>• Tự tin trình bày suy nghĩ trước mọi người.</p></div>
  </div>
+ <div class="stat-row reveal"><div class="stat"><b>LEARN</b><span>Luôn học hỏi</span></div><div class="stat"><b>CREATE</b><span>Dám thử ý tưởng</span></div><div class="stat"><b>GROW</b><span>Tiến bộ mỗi ngày</span></div></div>
+ <div class="slide-footer">05 / 14</div>
 </section>
-<section class="slide hero">
- <div class="tag reveal">04 / My hobbies</div><h2 class="reveal">MORE THAN<br><span class="orange">A HOBBY.</span></h2>
- <div class="grid reveal">
-  <div class="card"><div class="emoji">🏀</div><h3>Chơi bóng rổ</h3><p>Tập ném rổ, dẫn bóng và cải thiện kỹ thuật.</p></div>
-  <div class="card"><div class="emoji">📺</div><h3>Xem NBA</h3><p>Theo dõi các trận đấu và những pha bóng đỉnh cao.</p></div>
-  <div class="card"><div class="emoji">👟</div><h3>Giày bóng rổ</h3><p>Thích tìm hiểu sneaker và giày signature.</p></div>
-  <div class="card"><div class="emoji">🎮</div><h3>Giải trí</h3><p>Chơi game và thư giãn cùng bạn bè.</p></div>
-  <div class="card"><div class="emoji">🎧</div><h3>Nghe nhạc</h3><p>Âm nhạc giúp tôi có thêm năng lượng.</p></div>
-  <div class="card"><div class="emoji">📱</div><h3>Công nghệ</h3><p>Thích khám phá những điều mới trên Internet.</p></div>
+<section class="slide paper">
+ <div class="layout-two">
+  <div>
+   <div class="eyebrow reveal">05 / Looking forward</div>
+   <h2 class="reveal">MỤC TIÊU<br><span class="accent">TƯƠNG LAI.</span></h2>
+   <p class="lead reveal">Mình muốn xây dựng nền tảng kiến thức vững chắc, phát triển kỹ năng và trở thành phiên bản tốt hơn của chính mình.</p>
+   <div class="step-list reveal">
+    <div class="step"><span class="step-num">01</span><div><h3>Trong học tập</h3><p>Chủ động học, hiểu bản chất và biết vận dụng kiến thức.</p></div></div>
+    <div class="step"><span class="step-num">02</span><div><h3>Trong kỹ năng</h3><p>Rèn tư duy logic, giao tiếp và khả năng làm việc nhóm.</p></div></div>
+    <div class="step"><span class="step-num">03</span><div><h3>Trong tương lai</h3><p>Khám phá lĩnh vực phù hợp và theo đuổi điều mình thực sự yêu thích.</p></div></div>
+   </div>
+  </div>
+  <div class="photo-frame reveal"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85" alt="Không gian làm việc hiện đại"><span class="photo-label">DREAM · PLAN · DO</span></div>
  </div>
- <div class="image-strip reveal"><img src="https://cdn.nba.com/teams/uploads/sites/1610612743/2022/11/GettyImages-1244888049.jpg" alt="Cầu thủ NBA đang dẫn bóng tấn công"><img src="https://cdn.nba.com/teams/uploads/sites/1610612743/2026/04/GettyImages-2272314850.jpg?im=Resize%3D%28640%29" alt="Cầu thủ NBA thực hiện cú úp rổ"><img src="https://blog.ticketmaster.com/wp-content/uploads/Dallas-Mavericks.jpg" alt="Nhà thi đấu NBA đông kín khán giả"></div>
-</section>
-<section class="slide">
- <div class="tag reveal">05 / NBA idols</div><h2 class="reveal">MY <span class="orange">BASKETBALL IDOLS.</span></h2>
- <p class="reveal">Những ngôi sao truyền cảm hứng cho người yêu bóng rổ trên toàn thế giới.</p>
- <div class="player-grid reveal">
-  <article class="player"><img src="https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png" alt="Stephen Curry" loading="lazy"><div class="info"><h3>Stephen Curry</h3><div class="teamname">GOLDEN STATE WARRIORS · GUARD</div><p>Nổi tiếng với khả năng ném 3 điểm và di chuyển không bóng.</p></div></article>
-  <article class="player"><img src="https://cdn.nba.com/headshots/nba/latest/1040x760/2544.png" alt="LeBron James" loading="lazy"><div class="info"><h3>LeBron James</h3><div class="teamname">LOS ANGELES LAKERS · FORWARD</div><p>Ngôi sao toàn diện với sức mạnh, nhãn quan và sự bền bỉ.</p></div></article>
-  <article class="player"><img src="https://cdn.nba.com/headshots/nba/latest/1040x760/893.png" alt="Michael Jordan" loading="lazy"><div class="info"><h3>Michael Jordan</h3><div class="teamname">CHICAGO BULLS · LEGEND</div><p>Biểu tượng bóng rổ với 6 chức vô địch NBA.</p></div></article>
-  <article class="player"><img src="https://cdn.nba.com/headshots/nba/latest/1040x760/977.png" alt="Kobe Bryant" loading="lazy"><div class="info"><h3>Kobe Bryant</h3><div class="teamname">LOS ANGELES LAKERS · LEGEND</div><p>Được nhớ đến với tinh thần Mamba Mentality.</p></div></article>
-  <article class="player"><img src="https://cdn.nba.com/headshots/nba/latest/1040x760/201142.png" alt="Kevin Durant" loading="lazy"><div class="info"><h3>Kevin Durant</h3><div class="teamname">NBA STAR · FORWARD</div><p>Khả năng ghi điểm đa dạng và kỹ năng ném bóng xuất sắc.</p></div></article>
-  <article class="player"><img src="https://cdn.nba.com/headshots/nba/latest/1040x760/203507.png" alt="Giannis Antetokounmpo" loading="lazy"><div class="info"><h3>Giannis Antetokounmpo</h3><div class="teamname">MILWAUKEE BUCKS · FORWARD</div><p>Nổi bật với sức mạnh, tốc độ và khả năng tấn công rổ.</p></div></article>
- </div>
- <p class="small reveal">Ảnh chân dung cầu thủ lấy từ NBA.com. Một số ảnh có thể không hiển thị nếu máy chủ bên ngoài thay đổi đường dẫn.</p>
-</section>
-<section class="slide">
- <div class="tag reveal">06 / My favorite teams</div><h2 class="reveal">NBA <span class="orange">TEAMS.</span></h2>
- <p class="reveal">Một vài đội bóng nổi bật trong lịch sử và văn hóa NBA.</p>
- <div class="team-grid reveal">
-  <div class="team"><img src="https://cdn.nba.com/logos/nba/1610612738/primary/L/logo.svg" alt="Boston Celtics"><h3>Boston Celtics</h3><small>GREEN PRIDE</small></div>
-  <div class="team"><img src="https://cdn.nba.com/logos/nba/1610612747/primary/L/logo.svg" alt="Los Angeles Lakers"><h3>Los Angeles Lakers</h3><small>PURPLE & GOLD</small></div>
-  <div class="team"><img src="https://cdn.nba.com/logos/nba/1610612744/primary/L/logo.svg" alt="Golden State Warriors"><h3>Golden State Warriors</h3><small>WARRIORS</small></div>
-  <div class="team"><img src="https://cdn.nba.com/logos/nba/1610612741/primary/L/logo.svg" alt="Chicago Bulls"><h3>Chicago Bulls</h3><small>THE WINDY CITY</small></div>
-  <div class="team"><img src="https://cdn.nba.com/logos/nba/1610612748/primary/L/logo.svg" alt="Miami Heat"><h3>Miami Heat</h3><small>HEAT CULTURE</small></div>
-  <div class="team"><img src="https://cdn.nba.com/logos/nba/1610612749/primary/L/logo.svg" alt="Milwaukee Bucks"><h3>Milwaukee Bucks</h3><small>FEAR THE DEER</small></div>
-  <div class="team"><img src="https://cdn.nba.com/logos/nba/1610612752/primary/L/logo.svg" alt="New York Knicks"><h3>New York Knicks</h3><small>NEW YORK CITY</small></div>
-  <div class="team"><img src="https://cdn.nba.com/logos/nba/1610612743/primary/L/logo.svg" alt="Denver Nuggets"><h3>Denver Nuggets</h3><small>MILE HIGH CITY</small></div>
- </div>
-</section>
-<section class="slide">
- <div class="tag reveal">07 / NBA legends</div><h2 class="reveal">THE <span class="orange">LEGENDS.</span></h2>
- <div class="grid reveal">
-  <div class="card"><div class="big">23</div><h3>Michael Jordan</h3><p>6 lần vô địch NBA cùng Chicago Bulls. Một biểu tượng của bóng rổ.</p></div>
-  <div class="card"><div class="big">24</div><h3>Kobe Bryant</h3><p>5 lần vô địch NBA cùng Lakers. Tinh thần Mamba Mentality.</p></div>
-  <div class="card"><div class="big">30</div><h3>Stephen Curry</h3><p>Người góp phần thay đổi cách bóng rổ hiện đại nhìn nhận cú ném 3 điểm.</p></div>
-  <div class="card"><div class="big">23</div><h3>LeBron James</h3><p>4 lần vô địch NBA và là một trong những cầu thủ toàn diện nhất.</p></div>
-  <div class="card"><div class="big">33</div><h3>Kareem Abdul-Jabbar</h3><p>Huyền thoại với cú skyhook trứ danh và sự nghiệp bền bỉ.</p></div>
-  <div class="card"><div class="big">32</div><h3>Magic Johnson</h3><p>Hậu vệ dẫn bóng huyền thoại với khả năng chuyền bóng xuất sắc.</p></div>
- </div>
-</section>
-<section class="slide hero">
- <div class="tag reveal">08 / Basketball culture</div><h2 class="reveal">THE CULTURE<br>OF <span class="orange">BASKETBALL.</span></h2>
- <div class="grid reveal">
-  <div class="card"><div class="emoji">👟</div><h3>Sneaker culture</h3><p>Jordan, Kobe, LeBron, Curry và những dòng giày signature tạo dấu ấn riêng.</p></div>
-  <div class="card"><div class="emoji">👕</div><h3>Jersey</h3><p>Áo đấu mang màu sắc, số áo và lịch sử của mỗi đội bóng.</p></div>
-  <div class="card"><div class="emoji">🎤</div><h3>Hip-hop</h3><p>Âm nhạc, thời trang và bóng rổ cùng tạo nên văn hóa đường phố.</p></div>
-  <div class="card"><div class="emoji">🌎</div><h3>Global game</h3><p>Bóng rổ kết nối người hâm mộ ở nhiều quốc gia và nền văn hóa.</p></div>
-  <div class="card"><div class="emoji">🏟️</div><h3>Arena vibes</h3><p>Không khí nhà thi đấu, tiếng cổ vũ và những khoảnh khắc nghẹt thở.</p></div>
-  <div class="card"><div class="emoji">📹</div><h3>Highlights</h3><p>Những pha úp rổ, block và cú ném quyết định luôn đầy cảm xúc.</p></div>
- </div>
-</section>
-<section class="slide">
- <div class="tag reveal">09 / My dreams</div><h2 class="reveal">MY <span class="orange">GOALS.</span></h2>
- <p class="lead reveal">Bóng rổ dạy tôi rằng thành công không đến chỉ sau một cú ném. Đó là kết quả của sự luyện tập và kiên trì.</p>
- <div class="two reveal">
-  <div class="card"><div class="emoji">🏀</div><h3>Kỹ năng</h3><p>Cải thiện khả năng dẫn bóng, ném rổ và phòng thủ.</p></div>
-  <div class="card"><div class="emoji">💪</div><h3>Thể lực</h3><p>Rèn luyện sức bền, tốc độ và sức mạnh.</p></div>
-  <div class="card"><div class="emoji">🤝</div><h3>Đồng đội</h3><p>Học cách phối hợp và hỗ trợ những người xung quanh.</p></div>
-  <div class="card"><div class="emoji">📈</div><h3>Tiến bộ</h3><p>Kiên trì luyện tập và tự tin thử thách bản thân.</p></div>
- </div>
- <div class="card reveal" style="margin-top:18px"><p class="quote">“Hard work beats talent when talent doesn't work hard.”</p><p>Chăm chỉ sẽ tạo nên khác biệt.</p></div>
+ <div class="slide-footer">06 / 14</div>
 </section>
 <section class="slide hero">
  <div class="hero-inner">
-  <div class="tag reveal">10 / The final buzzer</div>
-  <h1 class="reveal">THANK<br><span class="orange">YOU!</span></h1>
-  <h2 class="reveal">SEE YOU ON THE COURT. 🏀</h2>
-  <p class="lead reveal">Cảm ơn mọi người đã lắng nghe. Đó là thế giới bóng rổ của tôi!</p>
-  <div class="pills reveal"><span class="pill">LOVE THE GAME</span><span class="pill">MAMBA MENTALITY</span><span class="pill">NEVER STOP</span></div>
+  <div class="eyebrow reveal">Part two · Mathematics grade 10</div>
+  <h1 class="reveal">NOW,<br>LET'S TALK<br><span class="accent">VECTORS.</span></h1>
+  <p class="lead reveal">Từ câu chuyện cá nhân, chúng ta cùng chuyển sang một chủ đề Toán học thú vị: Vectơ — công cụ giúp mô tả cả độ lớn và hướng.</p>
+  <div class="pills reveal"><span class="pill">TOÁN HỌC 10</span><span class="pill">HÌNH HỌC</span><span class="pill">VECTƠ</span></div>
  </div>
+ <div class="slide-footer">07 / 14 — VECTOR SECTION</div>
+</section>
+<section class="slide paper">
+ <div class="layout-two">
+  <div>
+   <div class="eyebrow reveal">06 / Vector basics</div>
+   <h2 class="reveal">VECTƠ<br>LÀ GÌ?</h2>
+   <p class="lead reveal">Vectơ là một đoạn thẳng có hướng. Một vectơ được xác định bởi điểm đầu, điểm cuối, phương, chiều và độ dài.</p>
+   <div class="math-card reveal">
+    <div class="formula">\(\overrightarrow{AB}\)</div>
+    <p>A là điểm đầu, B là điểm cuối. Độ dài của vectơ được ký hiệu là \(|\overrightarrow{AB}|\).</p>
+   </div>
+   <p class="reveal" style="margin-top:16px">Điểm đặc biệt: vectơ không chỉ cho biết “bao nhiêu” mà còn cho biết “theo hướng nào”.</p>
+  </div>
+  <div class="diagram reveal">
+   <svg class="vector-art" viewBox="0 0 520 340" role="img" aria-label="Minh họa vectơ AB từ điểm A đến điểm B">
+    <defs><marker id="arrowA" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#168e82"/></marker></defs>
+    <path d="M62 272H470M62 272V35" stroke="#d9e1e5" stroke-width="2"/>
+    <path d="M105 245L390 78" stroke="#168e82" stroke-width="6" stroke-linecap="round" marker-end="url(#arrowA)"/>
+    <circle cx="105" cy="245" r="8" fill="#101c2c"/><circle cx="390" cy="78" r="8" fill="#d1ed56" stroke="#101c2c" stroke-width="2"/>
+    <text x="82" y="278" font-size="22" font-weight="700" fill="#101c2c">A</text><text x="402" y="76" font-size="22" font-weight="700" fill="#101c2c">B</text>
+    <text x="220" y="132" font-size="26" font-weight="700" fill="#168e82">→</text><text x="235" y="119" font-size="20" font-weight="700" fill="#168e82">AB</text>
+    <text x="260" y="305" text-anchor="middle" font-size="13" fill="#71808d">HƯỚNG TỪ A ĐẾN B</text>
+   </svg>
+  </div>
+ </div>
+ <div class="slide-footer">08 / 14</div>
+</section>
+<section class="slide">
+ <div class="eyebrow reveal">07 / Coordinates</div>
+ <h2 class="reveal">TỌA ĐỘ <span class="accent">CỦA VECTƠ.</span></h2>
+ <div class="layout-two reveal">
+  <div>
+   <p class="lead">Trong mặt phẳng tọa độ Oxy, vectơ \(\vec{u}\) có thể được biểu diễn bằng một cặp số \((a;b)\).</p>
+   <div class="math-card">
+    <div class="formula">\(\vec{u}=(a;b)\)</div>
+    <p>a là hoành độ, b là tung độ của vectơ. Hai thành phần cho biết mức thay đổi theo trục Ox và Oy.</p>
+   </div>
+   <div class="step-list">
+    <div class="step"><span class="step-num">1</span><div><h3>Thành phần ngang</h3><p>Di chuyển theo trục Ox.</p></div></div>
+    <div class="step"><span class="step-num">2</span><div><h3>Thành phần đứng</h3><p>Di chuyển theo trục Oy.</p></div></div>
+   </div>
+  </div>
+  <div class="diagram">
+   <svg class="vector-art" viewBox="0 0 500 360" role="img" aria-label="Vectơ u có tọa độ 4, 3 trên hệ trục Oxy">
+    <defs><marker id="arrB" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#168e82"/></marker></defs>
+    <g stroke="#e5eaec" stroke-width="1"><path d="M55 300H455M70 320V30"/><path d="M130 300V60M190 300V60M250 300V60M310 300V60M370 300V60M430 300V60M70 240H450M70 180H450M70 120H450M70 60H450"/></g>
+    <path d="M70 300L370 120" stroke="#168e82" stroke-width="5" marker-end="url(#arrB)"/>
+    <path d="M370 120V300H70" fill="none" stroke="#d0e96b" stroke-width="3" stroke-dasharray="7 6"/>
+    <circle cx="70" cy="300" r="5" fill="#101c2c"/><circle cx="370" cy="120" r="7" fill="#d0e96b" stroke="#101c2c" stroke-width="2"/>
+    <text x="80" y="322" font-size="14" fill="#101c2c">O</text><text x="382" y="115" font-size="16" font-weight="700" fill="#168e82">(4;3)</text>
+    <text x="230" y="340" font-size="13" fill="#71808d">Ox</text><text x="45" y="45" font-size="13" fill="#71808d">Oy</text>
+   </svg>
+  </div>
+ </div>
+ <div class="slide-footer">09 / 14</div>
+</section>
+<section class="slide paper">
+ <div class="eyebrow reveal">08 / Equal vectors</div>
+ <h2 class="reveal">HAI VECTƠ <span class="accent">BẰNG NHAU.</span></h2>
+ <p class="lead reveal">Hai vectơ bằng nhau khi chúng cùng hướng và có cùng độ dài.</p>
+ <div class="layout-two reveal" style="margin-top:18px">
+  <div class="diagram">
+   <svg class="vector-art" viewBox="0 0 500 250" role="img" aria-label="Hai vectơ bằng nhau cùng hướng và cùng độ dài">
+    <defs><marker id="arrC" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#168e82"/></marker></defs>
+    <path d="M55 80H265M55 80L255 80M55 175H265" stroke="#168e82" stroke-width="5" stroke-linecap="round" marker-end="url(#arrC)"/>
+    <circle cx="55" cy="80" r="5" fill="#101c2c"/><circle cx="255" cy="80" r="5" fill="#101c2c"/><circle cx="55" cy="175" r="5" fill="#101c2c"/><circle cx="255" cy="175" r="5" fill="#101c2c"/>
+    <text x="48" y="58" font-size="17" fill="#101c2c">A</text><text x="260" y="58" font-size="17" fill="#101c2c">B</text><text x="48" y="205" font-size="17" fill="#101c2c">C</text><text x="260" y="205" font-size="17" fill="#101c2c">D</text>
+    <text x="320" y="120" font-size="24" font-weight="700" fill="#168e82">AB = CD</text>
+   </svg>
+  </div>
+  <div>
+   <div class="math-card"><div class="formula">\(\overrightarrow{AB}=\overrightarrow{CD}\)</div><p>Điều kiện: cùng phương, cùng chiều và cùng độ dài.</p></div>
+   <div class="info-card" style="margin-top:14px"><h3>Ghi nhớ</h3><p>Vị trí đặt của hai vectơ có thể khác nhau. Điều quan trọng là hướng và độ dài của chúng.</p></div>
+  </div>
+ </div>
+ <div class="slide-footer">10 / 14</div>
+</section>
+<section class="slide">
+ <div class="eyebrow reveal">09 / Vector operations</div>
+ <h2 class="reveal">CỘNG & TRỪ <span class="accent">VECTƠ.</span></h2>
+ <div class="layout-two reveal">
+  <div>
+   <div class="info-card"><div class="icon">➕</div><h3>Phép cộng</h3><div class="formula">\(\vec{a}+\vec{b}\)</div><p>Quy tắc ba điểm: đặt điểm đầu của vectơ thứ hai tại điểm cuối của vectơ thứ nhất. Vectơ tổng nối điểm đầu với điểm cuối.</p></div>
+   <div class="info-card" style="margin-top:13px"><div class="icon">➖</div><h3>Phép trừ</h3><div class="formula">\(\vec{a}-\vec{b}=\vec{a}+(-\vec{b})\)</div><p>Muốn trừ một vectơ, ta cộng với vectơ đối của nó.</p></div>
+  </div>
+  <div class="diagram">
+   <svg class="vector-art" viewBox="0 0 500 340" role="img" aria-label="Quy tắc hình tam giác khi cộng hai vectơ">
+    <defs><marker id="arrD" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#168e82"/></marker><marker id="arrE" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#b2ce42"/></marker></defs>
+    <path d="M70 260L240 260" stroke="#168e82" stroke-width="5" marker-end="url(#arrD)"/><path d="M240 260L360 90" stroke="#b2ce42" stroke-width="5" marker-end="url(#arrE)"/><path d="M70 260L360 90" stroke="#101c2c" stroke-width="4" stroke-dasharray="8 5" marker-end="url(#arrD)"/>
+    <circle cx="70" cy="260" r="5" fill="#101c2c"/><circle cx="240" cy="260" r="5" fill="#101c2c"/><circle cx="360" cy="90" r="5" fill="#101c2c"/>
+    <text x="62" y="285" font-size="16" fill="#101c2c">A</text><text x="240" y="285" font-size="16" fill="#101c2c">B</text><text x="370" y="90" font-size="16" fill="#101c2c">C</text>
+    <text x="145" y="245" font-size="18" font-weight="700" fill="#168e82">a</text><text x="310" y="190" font-size="18" font-weight="700" fill="#829d1c">b</text><text x="180" y="135" font-size="18" font-weight="700" fill="#101c2c">a + b</text>
+   </svg>
+  </div>
+ </div>
+ <div class="slide-footer">11 / 14</div>
+</section>
+<section class="slide paper">
+ <div class="eyebrow reveal">10 / Scalar multiplication</div>
+ <h2 class="reveal">NHÂN VECTƠ<br>VỚI <span class="accent">MỘT SỐ.</span></h2>
+ <div class="layout-two reveal">
+  <div>
+   <p class="lead">Với số thực k và vectơ \(\vec{a}\), tích \(k\vec{a}\) là một vectơ có độ dài thay đổi theo |k|.</p>
+   <div class="math-card"><div class="formula">\(|k\vec{a}|=|k|\cdot|\vec{a}|\)</div><p>Nếu k dương, vectơ cùng hướng với \(\vec a\). Nếu k âm, vectơ ngược hướng. Nếu k = 0, ta được vectơ-không.</p></div>
+  </div>
+  <div class="diagram">
+   <svg class="vector-art" viewBox="0 0 500 300" role="img" aria-label="Minh họa vectơ a, hai a và âm a">
+    <defs><marker id="arrF" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#168e82"/></marker><marker id="arrG" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#d09b39"/></marker></defs>
+    <path d="M70 70H220" stroke="#168e82" stroke-width="5" marker-end="url(#arrF)"/><text x="85" y="48" font-size="18" font-weight="700" fill="#168e82">a</text>
+    <path d="M70 145H370" stroke="#168e82" stroke-width="5" marker-end="url(#arrF)"/><text x="190" y="123" font-size="18" font-weight="700" fill="#168e82">2a</text>
+    <path d="M370 220H220" stroke="#d09b39" stroke-width="5" marker-end="url(#arrG)"/><text x="270" y="198" font-size="18" font-weight="700" fill="#a8791c">−a</text>
+    <path d="M70 25V255" stroke="#d9e0e3" stroke-width="1"/>
+   </svg>
+  </div>
+ </div>
+ <div class="slide-footer">12 / 14</div>
+</section>
+<section class="slide">
+ <div class="eyebrow reveal">11 / Worked example</div>
+ <h2 class="reveal">THỬ SỨC VỚI <span class="accent">VÍ DỤ.</span></h2>
+ <p class="lead reveal">Cho hai vectơ \(\vec a=(2;3)\) và \(\vec b=(1;-2)\). Tính tổng và hiệu của hai vectơ.</p>
+ <div class="layout-two reveal" style="margin-top:20px">
+  <div class="info-card">
+   <h3 class="lime">Bước 1 — Phép cộng</h3>
+   <div class="formula">\(\vec a+\vec b\)</div>
+   <p>\(=(2+1;\ 3+(-2))\)</p>
+   <p>\(=\boxed{(3;1)}\)</p>
+   <h3 class="accent" style="margin-top:22px">Bước 2 — Phép trừ</h3>
+   <div class="formula">\(\vec a-\vec b\)</div>
+   <p>\(=(2-1;\ 3-(-2))\)</p>
+   <p>\(=\boxed{(1;5)}\)</p>
+  </div>
+  <div class="diagram">
+   <svg class="vector-art" viewBox="0 0 500 340" role="img" aria-label="Hai vectơ a và b trên hệ trục tọa độ">
+    <defs><marker id="arrH" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#168e82"/></marker><marker id="arrI" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#d09b39"/></marker></defs>
+    <path d="M55 275H455M90 310V30" stroke="#d9e1e5" stroke-width="2"/>
+    <path d="M90 275L210 95" stroke="#168e82" stroke-width="5" marker-end="url(#arrH)"/><path d="M90 275L150 395" stroke="#d09b39" stroke-width="5" marker-end="url(#arrI)"/>
+    <path d="M90 275L270 215" stroke="#168e82" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arrH)"/>
+    <text x="220" y="90" font-size="17" font-weight="700" fill="#168e82">a = (2;3)</text><text x="160" y="245" font-size="17" font-weight="700" fill="#a8791c">b = (1;−2)</text>
+    <text x="275" y="205" font-size="17" font-weight="700" fill="#168e82">a + b</text>
+   </svg>
+   <p style="color:#71808d;font-size:11px;margin:0">Minh họa trực quan các thành phần tọa độ của vectơ.</p>
+  </div>
+ </div>
+ <div class="slide-footer">13 / 14</div>
+</section>
+<section class="slide hero">
+ <div class="hero-inner">
+  <div class="eyebrow reveal">12 / Final thoughts</div>
+  <h1 class="reveal">THANK<br><span class="accent">YOU!</span></h1>
+  <p class="quote reveal">“Mỗi hành trình lớn đều bắt đầu từ sự tò mò và một bước đi nhỏ.”</p>
+  <p class="lead reveal">Cảm ơn thầy cô và các bạn đã theo dõi phần giới thiệu của mình và bài trình bày về chủ đề Vectơ trong Toán học lớp 10.</p>
+  <div class="pills reveal"><span class="pill">NGUYỄN THẾ GIA PHÚ</span><span class="pill">LỚP 10A06</span><span class="pill">KEEP LEARNING</span></div>
+ </div>
+ <div class="slide-footer">14 / 14 — END</div>
 </section>
 </main>
 <footer class="controls">
- <button id="prev" onclick="move(-1)">← Trước</button>
- <div id="dots" aria-label="Điều hướng slide"></div>
- <span id="count">01 / 10</span>
- <button id="next" onclick="move(1)">Tiếp theo →</button>
+ <button class="control-btn" id="prevBtn">← Trước</button>
+ <div class="center-controls"><div id="dots" aria-label="Chọn trang trình chiếu"></div><span id="slideCount">01 / 14</span><span id="progressText">7%</span></div>
+ <button class="control-btn" id="nextBtn">Tiếp theo →</button>
 </footer>
 <script>
 const slides=[...document.querySelectorAll('.slide')];
-const dots=document.getElementById('dots');
-let current=0,touchStartX=0;
-slides.forEach((s,i)=>{const d=document.createElement('button');d.className='dot'+(i===0?' on':'');d.setAttribute('aria-label','Đến slide '+(i+1));d.onclick=()=>show(i);dots.appendChild(d)});
-function show(n){
- current=Math.max(0,Math.min(slides.length-1,n));
- slides.forEach((s,i)=>{s.classList.toggle('active',i===current);if(i===current)s.scrollTop=0});
- [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===current));
- document.getElementById('count').textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
- document.getElementById('prev').disabled=current===0;
- document.getElementById('next').disabled=current===slides.length-1;
- document.getElementById('progressBar').style.width=((current+1)/slides.length*100)+'%';
+const dotsBox=document.getElementById('dots');
+const progressFill=document.getElementById('progressFill');
+const count=document.getElementById('slideCount');
+const progressText=document.getElementById('progressText');
+let current=0,touchX=0,isAnimating=false;
+slides.forEach((slide,index)=>{
+ const dot=document.createElement('button');
+ dot.className='dot'+(index===0?' active':'');
+ dot.type='button';dot.setAttribute('aria-label','Chuyển đến trang '+(index+1));
+ dot.addEventListener('click',()=>showSlide(index));
+ dotsBox.appendChild(dot);
+});
+function showSlide(next){
+ if(isAnimating||next===current||next<0||next>=slides.length)return;
+ isAnimating=true;
+ const previous=current;
+ current=next;
+ slides.forEach((slide,index)=>{
+  slide.classList.remove('exit-left');
+  if(index===current){slide.classList.add('active');slide.scrollTop=0}
+  else{slide.classList.remove('active');if(index===previous&&current>previous)slide.classList.add('exit-left')}
+ });
+ [...dotsBox.children].forEach((dot,index)=>dot.classList.toggle('active',index===current));
+ const pct=Math.round((current+1)/slides.length*100);
+ count.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+ progressText.textContent=pct+'%';
+ progressFill.style.width=pct+'%';
+ document.getElementById('prevBtn').disabled=current===0;
+ document.getElementById('nextBtn').disabled=current===slides.length-1;
+ window.setTimeout(()=>{isAnimating=false;slides[previous].classList.remove('exit-left')},680);
 }
-function move(n){show(current+n)}
-document.addEventListener('keydown',e=>{
- if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();move(1)}
- if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();move(-1)}
- if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);
+function moveSlide(direction){showSlide(current+direction)}
+document.getElementById('prevBtn').addEventListener('click',()=>moveSlide(-1));
+document.getElementById('nextBtn').addEventListener('click',()=>moveSlide(1));
+document.addEventListener('keydown',event=>{
+ if(['ArrowRight','PageDown',' '].includes(event.key)){event.preventDefault();moveSlide(1)}
+ if(['ArrowLeft','PageUp'].includes(event.key)){event.preventDefault();moveSlide(-1)}
+ if(event.key==='Home')showSlide(0);
+ if(event.key==='End')showSlide(slides.length-1);
 });
-document.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX},{passive:true});
-document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchStartX;if(Math.abs(dx)>70)move(dx<0?1:-1)},{passive:true});
+document.addEventListener('touchstart',event=>{touchX=event.changedTouches[0].screenX},{passive:true});
+document.addEventListener('touchend',event=>{
+ const delta=event.changedTouches[0].screenX-touchX;
+ if(Math.abs(delta)>65)moveSlide(delta<0?1:-1);
+},{passive:true});
 document.getElementById('fullBtn').addEventListener('click',async()=>{
- try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){alert('Trình duyệt không hỗ trợ chế độ toàn màn hình.')}
+ try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}
+ catch(error){alert('Trình duyệt hiện không hỗ trợ chế độ toàn màn hình.')}
 });
-show(0);
+showInitial();
+function showInitial(){
+ const pct=Math.round(100/slides.length);
+ progressFill.style.width=pct+'%';
+ progressText.textContent=pct+'%';
+ document.getElementById('prevBtn').disabled=true;
+ document.getElementById('nextBtn').disabled=false;
+}
 </script>
 </body>
 </html>
